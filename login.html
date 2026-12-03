@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ff"><meta name="description" content="Login Sistem Manajemen Sarana dan Prasarana.">
+  <title>Masuk · SARPRAS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,400,0,1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/login-fix.css">
+</head>
+<body class="login-page" data-page="login">
+  <main class="login-layout">
+    <section class="login-intro" aria-label="Informasi aplikasi">
+      <a class="login-brand" href="login.html"><span class="login-brand-icon"><span class="material-symbols-outlined">domain</span></span><span><strong>SARPRAS</strong><small>ASSET MANAGEMENT</small></span></a>
+      <div class="intro-content"><span class="intro-pill"><span class="material-symbols-outlined">verified_user</span> SISTEM MANAJEMEN SARANA & PRASARANA</span>
+        <h1>Kelola aset lebih mudah, <em>tertata, dan efisien.</em></h1><p>Satu ruang kerja untuk memantau inventaris, peminjaman, dan pemeliharaan aset organisasi.</p>
+        <div class="intro-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-card visual-card-main"><span class="material-symbols-outlined">inventory_2</span><div><small>Total inventaris</small><strong>Data aset terpusat</strong></div><span class="material-symbols-outlined visual-check">check_circle</span></div><div class="visual-card visual-card-small"><span class="material-symbols-outlined">monitoring</span><div><small>Status aset</small><strong>Terpantau</strong></div></div><div class="visual-dot dot-one"></div><div class="visual-dot dot-two"></div></div>
+      </div><div class="login-footnote"><span class="material-symbols-outlined">lock</span> Area administrator · Demo antarmuka</div>
+    </section>
+    <section class="login-panel-wrap"><div class="login-panel"><div class="mobile-login-mark"><span class="material-symbols-outlined">domain</span></div>
+      <div class="login-heading"><span class="login-kicker">SELAMAT DATANG KEMBALI</span><h2>Masuk ke akun Anda</h2><p>Masukkan informasi akun untuk melanjutkan ke dashboard.</p></div>
+      <form id="login-form" class="login-form">
+        <div class="login-field"><label for="email">Email administrator</label><div class="login-input-wrap"><span class="material-symbols-outlined">mail</span><input id="email" name="email" type="email" placeholder="admin@sarpras.id" autocomplete="username" required></div></div>
+        <div class="login-field"><div class="password-label"><label for="password">Kata sandi</label><button type="button" id="toggle-password" class="text-button">Tampilkan</button></div><div class="login-input-wrap"><span class="material-symbols-outlined">lock</span><input id="password" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required minlength="4"></div></div>
+        <div class="login-options"><label class="remember-label"><input id="remember" type="checkbox"> <span>Ingat saya di perangkat ini</span></label><span class="secure-label"><span class="material-symbols-outlined">shield</span> Login demo</span></div>
+        <p id="login-error" class="login-error" role="alert" hidden></p>
+        <button class="login-submit" type="submit"><span>Masuk ke Dashboard</span><span class="material-symbols-outlined">arrow_forward</span></button>
+      </form>
+      <div class="demo-credentials"><div class="demo-credential-icon"><span class="material-symbols-outlined">info</span></div><div><strong>Akun untuk demonstrasi</strong><p>Email: <button type="button" class="credential-fill" data-fill-email>admin@sarpras.id</button></p><p>Password: <button type="button" class="credential-fill" data-fill-password>admin123</button></p></div></div>
+      <p class="login-disclaimer">Prototipe tugas kuliah · Data disimpan di browser, bukan server.</p>
+    </div><div class="panel-copyright">© 2026 SARPRAS Asset Management <span>•</span> Antarmuka Demo</div></section>
+  </main>
+  <script>
+    (() => {
+      // Ikon lokal berbasis karakter agar tetap rapi walau Google Fonts tidak tersedia.
+      const iconMap = { domain: '▦', verified_user: '✓', inventory_2: '▤', check_circle: '✓', monitoring: '⌁', lock: '▣', mail: '✉', shield: '⬡', arrow_forward: '→', info: 'i' };
+      document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+        const key = icon.textContent.trim();
+        if (iconMap[key]) icon.textContent = iconMap[key];
+        icon.classList.add('local-icon');
+      });
+      const form = document.getElementById('login-form');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const error = document.getElementById('login-error');
+      if (localStorage.getItem('sarpras.auth.v1') === 'signed-in') location.replace('index.html');
+      document.getElementById('toggle-password').addEventListener('click', event => {
+        const visible = password.type === 'password'; password.type = visible ? 'text' : 'password'; event.currentTarget.textContent = visible ? 'Sembunyikan' : 'Tampilkan';
+      });
+      document.querySelector('[data-fill-email]').addEventListener('click', () => { email.value = 'admin@sarpras.id'; password.focus(); });
+      document.querySelector('[data-fill-password]').addEventListener('click', () => { password.value = 'admin123'; password.focus(); });
+      form.addEventListener('submit', event => {
+        event.preventDefault(); error.hidden = true;
+        if (email.value.trim().toLowerCase() === 'admin@sarpras.id' && password.value === 'admin123') {
+          localStorage.setItem('sarpras.auth.v1', 'signed-in');
+          if (document.getElementById('remember').checked) localStorage.setItem('sarpras.auth.remember', 'yes');
+          location.href = 'index.html';
+        } else { error.textContent = 'Email atau kata sandi tidak sesuai. Silakan gunakan akun demo yang tersedia.'; error.hidden = false; password.focus(); }
+      });
+    })();
+  </script>
+</body></html>
